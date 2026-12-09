@@ -371,6 +371,19 @@ LPCLIB_Result BL652_updateParameters (BL652_Handle handle)
         osDelay(100);
     }
 
+    if ((handle->response.att_mtu > 0) && (handle->response.att_mtu != 247)) {
+        UART_write(handle->uart, "AT+CFG 211 247\r", strlen("AT+CFG 211 247\r"));
+        osDelay(100);
+    }
+    if ((handle->response.att_data_length > 0) && (handle->response.att_data_length != 244)) {
+        UART_write(handle->uart, "AT+CFG 212 244\r", strlen("AT+CFG 212 244\r"));
+        osDelay(100);
+    }
+    if ((handle->response.max_packet_length > 0) && (handle->response.max_packet_length != 251)) {
+        UART_write(handle->uart, "AT+CFG 216 251\r", strlen("AT+CFG 216 251\r"));
+        osDelay(100);
+    }
+
     return LPCLIB_SUCCESS;
 }
 
