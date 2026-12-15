@@ -261,6 +261,12 @@ LPCLIB_Result BL652_findBaudrate (BL652_Handle handle)
 #define BL652_REQ_GET_ATT_MTU               "AT+CFG 211 ?\r"
 #define BL652_REQ_GET_ATT_DATA_LENGTH       "AT+CFG 212 ?\r"
 #define BL652_REQ_GET_MAX_PACKET_LENGTH     "AT+CFG 216 ?\r"
+#define BL652_REQ_SET_ATT_MTU               "AT+CFG 211 %d\r"
+#define BL652_REQ_SET_ATT_DATA_LENGTH       "AT+CFG 212 %d\r"
+#define BL652_REQ_SET_MAX_PACKET_LENGTH     "AT+CFG 216 %d\r"
+#define BL652_ATT_MTU                       247
+#define BL652_ATT_DATA_LENGTH               244
+#define BL652_MAX_PACKET_LENGTH             251
 #define BL652_REQ_GET_DIRECTORY             "AT+DIR\r"
 #define BL652_REQ_RUN_SCRIPT                "AT+RUN \"%s\"\r"
 
@@ -367,6 +373,22 @@ LPCLIB_Result BL652_updateParameters (BL652_Handle handle)
 
     if (handle->response.advertInterval != BL652_ADVERT_INTERVAL) {
         snprintf(value, sizeof(value), BL652_REQ_SET_ADVERT_INTERVAL, BL652_ADVERT_INTERVAL);
+        UART_write(handle->uart, value, strlen(value));
+        osDelay(100);
+    }
+
+    if ((handle->response.att_mtu > 0) && (handle->response.att_mtu != BL652_ATT_MTU)) {
+        snprintf(value, sizeof(value), BL652_REQ_SET_ATT_MTU, BL652_ATT_MTU);
+        UART_write(handle->uart, value, strlen(value));
+        osDelay(100);
+    }
+    if ((handle->response.att_data_length > 0) && (handle->response.att_data_length != BL652_ATT_DATA_LENGTH)) {
+        snprintf(value, sizeof(value), BL652_REQ_SET_ATT_DATA_LENGTH, BL652_ATT_DATA_LENGTH);
+        UART_write(handle->uart, value, strlen(value));
+        osDelay(100);
+    }
+    if ((handle->response.max_packet_length > 0) && (handle->response.max_packet_length != BL652_MAX_PACKET_LENGTH)) {
+        snprintf(value, sizeof(value), BL652_REQ_SET_MAX_PACKET_LENGTH, BL652_MAX_PACKET_LENGTH);
         UART_write(handle->uart, value, strlen(value));
         osDelay(100);
     }
